@@ -1,0 +1,31 @@
+name: Yeni YouTube bölümlerini siteye ekle
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: bolumler
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet pillow || pip install --quiet --break-system-packages pillow
+      - run: python3 .github/bolumler.py
+      - name: Değişiklik varsa yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html en/index.html img
+          if git diff --cached --quiet; then echo "Yeni bölüm yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Yeni bölümü siteye ekle"
+          git push origin HEAD:main
+          # GITHUB_TOKEN ile yapılan push Pages derlemesini başlatmayabilir: açıkça iste
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
