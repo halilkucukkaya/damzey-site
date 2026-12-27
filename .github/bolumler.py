@@ -1,16 +1,16 @@
-"""YouTube kanalındaki yeni videoları TR ve EN sayfalardaki .bolumler listesine ekler.
-Başlık düzeni: 'Bölüm N: Ad | Ep. N: Name'. Bu düzende olmayan yeni videolar 'Özel / Special' olarak eklenir.
+"""YouTube kanalındaki yeni videoları bolumler.json'a ekler, sayfaları sayfalar.py ile üretir.
+Başlık düzeni: 'Bölüm N: Ad | Ep. N: Name'. Bu düzende olmayan yeni videolar 'Özel / Special' olur.
+Açıklamanın ilk paragrafı Türkçe, ikincisi İngilizce özet sayılır; oyuncular 'Oyuncular / Cast:' satırından okunur.
 Planlı, gizli ve liste dışı videolar akışta görünmediği için siteye de girmez.
 Kullanım: python .github/bolumler.py [akis.xml]"""
-import html, io, os, re, sys, time, urllib.request
+import io, json, os, re, sys, time, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from PIL import Image
+import sayfalar as S
 
 KANAL = "UCVJ5Vmwp-QwmfWo6H_bD92w"
-HARIC = {"WOKP1r3OmMw", "dPcRvr7pU7g"}      # tanıtım videoları: bölüm değil
-KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAYFA = {"index.html": ("Bölüm", "Özel", "izle"), "en/index.html": ("Episode", "Special", "watch")}
-NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
+HARIC = {"dPcRvr7pU7g"}      # eski iki karakterli tanışma videosu
+NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
 
 
 def indir(url, deneme=4):
@@ -18,8 +18,8 @@ def indir(url, deneme=4):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
                 return r.read()
-        except OSError as e:
-            print("deneme", i + 1, url, e)
+        except OSError as h:
+            print("deneme", i + 1, url, h)
             if i + 1 == deneme:
                 raise
             time.sleep(5 * (i + 1))
@@ -31,8 +31,13 @@ def temiz(s):
     return " ".join(s.split())
 
 
+def slug(s):
+    s = unicodedata.normalize("NFKD", s.replace("ı", "i").replace("İ", "i").lower().replace("'", ""))
+    return re.sub(r"[^a-z0-9]+", "-", s.encode("ascii", "ignore").decode()).strip("-")[:60].strip("-")
+
+
 def kapak(vid):
-    yol = f"{KOK}/img/bolum/{vid}.webp"
+    yol = f"{S.KOK}/img/bolum/{vid}.webp"
     if os.path.exists(yol):
         return
     try:
@@ -46,35 +51,39 @@ def kapak(vid):
     im.crop((x, 0, x + w, im.height)).resize((360, 640), Image.LANCZOS).save(yol, quality=82, method=6)
 
 
-def kart(vid, etiket, ad, izle):
-    ad = html.escape(ad)
-    return (f'<li><a href="https://www.youtube.com/shorts/{vid}" data-video="{vid}" aria-label="{etiket}: {ad} – {izle}">'
-            f'<img src="/img/bolum/{vid}.webp" width="360" height="640" loading="lazy" alt=""><span>{etiket}</span> <b>{ad}</b></a></li>\n')
+def oku(vid, tarih, baslik, acik):
+    P = [temiz(x) for x in baslik.split("|")]
+    oz = [temiz(x) for x in re.split(r"\n\s*\n", acik) if temiz(x) and not re.search(r"https?://|Cast:", x)]
+    b = dict(id=vid, tarih=tarih, kim=[])
+    for l, a, on in (("tr", P[0], "bolum"), ("en", P[-1], "ep")):
+        m = re.match(r"(?:Bölüm|Ep\.?|Episode)\s*(\d+)\s*[:.–-]\s*(.+)", a, re.I)
+        if m:
+            b["no"] = int(m[1]); a = m[2]
+        ozet = (oz[0] if l == "tr" else oz[min(1, len(oz) - 1)]) if oz else a
+        b[l] = dict(ad=a, slug=(f"{on}-{m[1]}-" if m else "") + (slug(a) or vid.lower()), ozet=[ozet])
+    c = re.search(r"Cast:(.*)", acik)
+    b["kim"] = [k for k in S.KARAKTER if re.search(k, (c[1] if c else acik + baslik), re.I)]
+    return b
 
 
 def main():
     ham = open(sys.argv[1], "rb").read() if len(sys.argv) > 1 else indir(f"https://www.youtube.com/feeds/videos.xml?channel_id={KANAL}")
-    V = []
-    for e in ET.fromstring(ham).findall("a:entry", NS):
-        vid = e.findtext("y:videoId", "", NS)
-        if re.fullmatch(r"[\w-]{11}", vid) and vid not in HARIC:
-            V.append((e.findtext("a:published", "", NS), vid, e.findtext("a:title", "", NS)))
-    for f, (bolum, ozel, izle) in SAYFA.items():
-        yol = f"{KOK}/{f}"
-        t = eski = open(yol, encoding="utf-8").read()
-        for _, vid, baslik in sorted(V):                # eskiden yeniye: en yeni en üste gelir
-            if f'data-video="{vid}"' in t:
-                continue
-            p = [temiz(x) for x in baslik.split("|")]
-            ad = p[0] if f == "index.html" else p[-1]
-            m = re.match(r"(?:Bölüm|Ep\.?|Episode)\s*(\d+)\s*[:.–-]\s*(.+)", ad, re.I)
-            kapak(vid)
-            k = kart(vid, f"{bolum} {m[1]}", m[2], izle) if m else kart(vid, ozel, ad, izle)
-            assert t.count('<ul class="bolumler">\n') == 1, f
-            t = t.replace('<ul class="bolumler">\n', '<ul class="bolumler">\n' + k)
-            print(f, "eklendi:", ad)
-        if t != eski:
-            open(yol, "w", encoding="utf-8").write(t)
+    B = json.load(open(S.JSON, encoding="utf-8"))
+    var = {b["id"] for b in B}
+    for x in ET.fromstring(ham).findall("a:entry", NS):
+        vid = x.findtext("y:videoId", "", NS)
+        if not re.fullmatch(r"[\w-]{11}", vid) or vid in HARIC | var:
+            continue
+        b = oku(vid, x.findtext("a:published", "", NS), x.findtext("a:title", "", NS), x.findtext("m:group/m:description", "", NS) or "")
+        for l in ("tr", "en"):                  # aynı adlı iki video birbirinin sayfasını ezmesin
+            if any(o[l]["slug"] == b[l]["slug"] for o in B):
+                b[l]["slug"] += "-" + slug(vid)
+        B.append(b)
+        print("eklendi:", b["tr"]["ad"], "|", b["en"]["ad"])
+    for b in B:
+        kapak(b["id"])
+    json.dump(B, open(S.JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    S.uret()
 
 
 main()
