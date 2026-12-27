@@ -1,0 +1,4 @@
+Contact: mailto:destek@damzey.com
+Expires: 2027-12-26T21:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://www.damzey.com/.well-known/security.txt

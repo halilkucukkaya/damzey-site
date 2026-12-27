@@ -24,7 +24,8 @@ D = {
                hb="Watch no-dialogue cartoon shorts for kids | Damzey Moods", hd="Every Damzey Moods episode: funny 30–60 second cartoon shorts for kids with no dialogue. Watch Bublo, Zumbi and friends for free.",
                hh="Damzey Moods episodes", hg="Short, funny and completely wordless cartoons. When a new episode goes up on YouTube, it's added here too.", bs="{} – no-dialogue cartoon short | Damzey Moods"),
 }
-KISA = {"duygular": ("Çocuklara duygular nasıl anlatılır?", "Talking to kids about feelings"), "sozsuz": ("Sözsüz çizgi film rehberi", "Guide to cartoons without dialogue"), "hakkimizda": ("Hakkımızda", "About")}
+KISA = {"duygular": ("Çocuklara duygular nasıl anlatılır?", "Talking to kids about feelings"), "sozsuz": ("Sözsüz çizgi film rehberi", "Guide to cartoons without dialogue"), "hakkimizda": ("Hakkımızda", "About"), "gizlilik": ("Gizlilik", "Privacy")}
+DUZ = ("hakkimizda", "gizlilik")      # makale olmayan sayfalar
 e = lambda s: html.escape(s, quote=True)
 KURUM = {"@type": "Organization", "@id": U + "#kurum", "name": "Damzey Moods", "url": U}
 
@@ -35,7 +36,7 @@ def tam(yol):
 
 def altbilgi(d, l):
     i = 0 if l == "tr" else 1
-    b = [(d["bol"], d["bolumler"]), (d["boya"], d["boyama"])] + [(SAYFA[k][l][0], KISA[k][i]) for k in ("duygular", "sozsuz", "hakkimizda")]
+    b = [(d["bol"], d["bolumler"]), (d["boya"], d["boyama"])] + [(SAYFA[k][l][0], KISA[k][i]) for k in ("duygular", "sozsuz", "hakkimizda", "gizlilik")]
     return (f'<footer><div class="ic"><nav class="altnav" aria-label="{d["altmenu"]}">' + "".join(f'<a href="/{y}">{e(a)}</a>' for y, a in b)
             + f'</nav><span>© 2026 Damzey Moods</span><span>{d["alt"]}</span></div></footer>')
 
@@ -53,6 +54,8 @@ def sayfa(l, yollar, baslik, aciklama, iz, govde, sema=(), gorsel="img/paylasim.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(baslik)}</title>
 <meta name="description" content="{e(aciklama)}">
 <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
@@ -182,9 +185,9 @@ def uret():
         # rehber + hakkında
         for k, m in SAYFA.items():
             yol, bas, ac, h1, gv = m[l]
-            s = [] if k == "hakkimizda" else [{"@type": "Article", "headline": h1, "description": ac, "inLanguage": l, "datePublished": YAYIN, "dateModified": YAYIN, "image": tam("img/paylasim.jpg"), "author": KURUM, "publisher": KURUM, "mainEntityOfPage": tam(yol)}]
-            tar = "" if k == "hakkimizda" else f'<p class="tarih"><time datetime="{YAYIN}">{"27 Aralık 2026" if l == "tr" else "December 27, 2026"}</time> · Damzey Moods</p>'
-            y = sayfa(l, {x: m[x][0] for x in D}, bas, ac, [(KISA[k][i], yol)], f'<article class="yazi"><h1>{e(h1)}</h1>{tar}{gv}</article>', s, og="website" if k == "hakkimizda" else "article")
+            s = [] if k in DUZ else [{"@type": "Article", "headline": h1, "description": ac, "inLanguage": l, "datePublished": YAYIN, "dateModified": YAYIN, "image": tam("img/paylasim.jpg"), "author": KURUM, "publisher": KURUM, "mainEntityOfPage": tam(yol)}]
+            tar = "" if k in DUZ else f'<p class="tarih"><time datetime="{YAYIN}">{"27 Aralık 2026" if l == "tr" else "December 27, 2026"}</time> · Damzey Moods</p>'
+            y = sayfa(l, {x: m[x][0] for x in D}, bas, ac, [(KISA[k][i], yol)], f'<article class="yazi"><h1>{e(h1)}</h1>{tar}{gv}</article>', s, og="website" if k in DUZ else "article")
             if l == "tr": Y.append((y, YAYIN))
         # boyama
         bas, ac, h1, gir, dug, oyun, oy, izin = BOYAMA[l]

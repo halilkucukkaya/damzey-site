@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Damzey Moods resmî sitesi: Bublo, Zumbi ve arkadaşları</title>
 <meta name="description" content="Altı küçük karakterin kısa, komik ve sözsüz çizgi filmleri. Bublo, Zumbi ve arkadaşlarının bölümlerini izleyin, ücretsiz boyama sayfalarını yazdırın.">
 <meta name="robots" content="max-image-preview:large, max-video-preview:-1">
@@ -88,29 +90,7 @@
 <a href="mailto:destek@damzey.com">E-posta <span>destek@damzey.com</span></a>
 </div></div></section>
 </main>
-<footer><div class="ic"><nav class="altnav" aria-label="Alt menü"><a href="/bolumler/">Bölümler</a><a href="/boyama/">Boyama sayfaları</a><a href="/rehber/cocuklara-duygular-nasil-anlatilir/">Çocuklara duygular nasıl anlatılır?</a><a href="/rehber/sozsuz-cizgi-film/">Sözsüz çizgi film rehberi</a><a href="/hakkimizda/">Hakkımızda</a></nav><span>© 2026 Damzey Moods</span><span>Karakter görselleri yapay zekâ araçlarıyla hazırlandı.</span></div></footer>
-<script>
-{const d=document.querySelectorAll('.secim button');
-d.forEach(b=>b.addEventListener('click',()=>{d.forEach(x=>x.setAttribute('aria-pressed',x===b));
-document.querySelectorAll('[data-k]').forEach(i=>{i.removeAttribute('srcset');i.src='/img/'+i.dataset.k+'-'+b.dataset.t+'.webp'})}))}
-</script>
-<script>
-/* giriş görseli: üzerine gelinen (dokunmatikte dokunulan) karakter büyür ve hareket eder */
-{const s=document.querySelector('.hero .sahne');let z;
-const ac=n=>{clearTimeout(z);s.querySelectorAll('.kar').forEach(k=>k.classList.toggle('acik',k.classList.contains(n)))};
-s.querySelectorAll('[data-kar]').forEach(r=>{
-r.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')ac(r.dataset.kar)});
-r.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')ac()});
-r.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches){ac(r.dataset.kar);z=setTimeout(ac,2600)}})})}
-</script>
-<script>
-/* bölüm kartı: video sitede açılır; YouTube'a ancak tıklanınca bağlanılır */
-document.querySelector('.bolumler').addEventListener('click',e=>{const a=e.target.closest('[data-video]');
-if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return;e.preventDefault();
-const d=document.createElement('dialog');d.className='oynat';d.setAttribute('aria-label',a.querySelector('b').textContent);
-d.innerHTML='<button type="button" aria-label="Kapat">×</button><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&playsinline=1&rel=0"></iframe>';
-d.addEventListener('click',x=>{if(x.target===d||x.target.closest('button'))d.close()});
-d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()});
-</script>
+<footer><div class="ic"><nav class="altnav" aria-label="Alt menü"><a href="/bolumler/">Bölümler</a><a href="/boyama/">Boyama sayfaları</a><a href="/rehber/cocuklara-duygular-nasil-anlatilir/">Çocuklara duygular nasıl anlatılır?</a><a href="/rehber/sozsuz-cizgi-film/">Sözsüz çizgi film rehberi</a><a href="/hakkimizda/">Hakkımızda</a><a href="/gizlilik/">Gizlilik</a></nav><span>© 2026 Damzey Moods</span><span>Karakter görselleri yapay zekâ araçlarıyla hazırlandı.</span></div></footer>
+<script src="/moods.js?v=1"></script>
 </body>
 </html>

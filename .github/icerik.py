@@ -207,6 +207,44 @@ SAYFA = {
 <h2>Contact</h2>
 <p>For questions, ideas and partnerships: <a href="mailto:destek@damzey.com">destek@damzey.com</a></p>"""),
     },
+    "gizlilik": {
+        "tr": ("gizlilik/",
+               "Gizlilik: hangi bilgiler işlenir? | Damzey Moods",
+               "damzey.com'da üyelik, form, reklam ve ziyaretçi takibi yok. Barındırma, YouTube oynatıcısı ve e-posta sırasında hangi bilgilerin işlendiğini okuyun.",
+               "Gizlilik",
+               """<p class="giris">Bu sitede üyelik, form, sipariş, reklam ve ziyaretçi takibi yok. Site kendi çerezini kullanmıyor.</p>
+<p>Son güncelleme: 27 Aralık 2026</p>
+<h2>Siteyi açtığınızda</h2>
+<p>Site GitHub Pages üzerinde barındırılıyor. GitHub, güvenlik için ziyaretçilerin IP adresini kaydedebilir. Ayrıntılar <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildiriminde</a>. Biz bu kayıtlara erişmiyoruz.</p>
+<h2>Bölüm izlediğinizde</h2>
+<p>Bölümler YouTube'un gelişmiş gizlilik modundaki oynatıcısıyla (youtube-nocookie.com) gösteriliyor. Ana sayfada YouTube'a ancak bir bölüme dokunduğunuzda bağlanılır; bölümün kendi sayfasında oynatıcı sayfayla birlikte yüklenir. Bu sırada YouTube IP adresiniz gibi teknik bilgileri alır ve <a href="https://policies.google.com/privacy?hl=tr">Google gizlilik politikası</a> geçerli olur.</p>
+<h2>Bize e-posta yazdığınızda</h2>
+<p>E-posta adresinizi ve yazdıklarınızı yalnızca size yanıt vermek için kullanırız. E-postalar Cloudflare üzerinden Gmail hesabımıza ulaşır; bu hizmetlerin sunucuları yurt dışında olabilir. Yazışmanızı silmemizi istediğinizde sileriz.</p>
+<h2>Çocuklar</h2>
+<p>Sitede çocuklardan bilgi istemiyoruz. Bize yazmak isteyen çocuklar bunu lütfen bir yetişkinle birlikte yapsın.</p>
+<h2>Haklarınız</h2>
+<p>Hakkınızda bilgi tutup tutmadığımızı sorabilir, düzeltilmesini veya silinmesini isteyebilirsiniz: <a href="mailto:destek@damzey.com">destek@damzey.com</a>. Türkiye'deki haklarınız 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesinde yazıyor.</p>
+<h2>Değişiklikler</h2>
+<p>Oyuncak satışı başlarsa sipariş ve ödeme bilgileri için bu sayfayı önceden güncelleyeceğiz.</p>"""),
+        "en": ("en/privacy/",
+               "Privacy: what information is processed? | Damzey Moods",
+               "damzey.com has no accounts, forms, ads or visitor tracking. Read what is processed by our hosting, the YouTube player and email.",
+               "Privacy",
+               """<p class="giris">This site has no accounts, forms, orders, ads or visitor tracking. It sets no cookies of its own.</p>
+<p>Last updated: December 27, 2026</p>
+<h2>When you open the site</h2>
+<p>The site is hosted on GitHub Pages. GitHub may log visitors' IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. We have no access to those logs.</p>
+<h2>When you watch an episode</h2>
+<p>Episodes play in YouTube's privacy-enhanced player (youtube-nocookie.com). On the home page, nothing is loaded from YouTube until you tap an episode; on an episode's own page the player loads with the page. YouTube then receives technical information such as your IP address, and the <a href="https://policies.google.com/privacy?hl=en">Google privacy policy</a> applies.</p>
+<h2>When you email us</h2>
+<p>We use your email address and message only to reply to you. Email reaches our Gmail account through Cloudflare, and these services may use servers in other countries. We delete our correspondence when you ask us to.</p>
+<h2>Children</h2>
+<p>We don't ask children for information on this site. Children who want to write to us should please do it together with an adult.</p>
+<h2>Your rights</h2>
+<p>You can ask whether we hold information about you, and ask us to correct or delete it: <a href="mailto:destek@damzey.com">destek@damzey.com</a>.</p>
+<h2>Changes</h2>
+<p>If toy sales begin, we will update this page beforehand to cover order and payment information.</p>"""),
+    },
 }
 
 BOYAMA = {
