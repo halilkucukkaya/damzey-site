@@ -50,5 +50,28 @@
     "It's New Year's Eve and there is a second Bublo at the door! Detective Zumbi runs three tests. Can you spot the real one first?"
    ]
   }
+ },
+ {
+  "id": "wwU7Cc3PP7o",
+  "tarih": "2026-12-28T04:00:32+00:00",
+  "kim": [
+   "bublo",
+   "zumbi"
+  ],
+  "no": 2,
+  "tr": {
+   "ad": "Hıçkırık",
+   "slug": "bolum-2-hickirik",
+   "ozet": [
+    "Bublo'yu hıçkırık tuttu ve her seferinde daha yükseğe zıplıyor! Zumbi'nin bir bardak suyu işe yarayacak mı?"
+   ]
+  },
+  "en": {
+   "ad": "Hiccups",
+   "slug": "ep-2-hiccups",
+   "ozet": [
+    "Bublo has the hiccups, and every one sends him higher! Will Zumbi's glass of water do the trick?"
+   ]
+  }
  }
 ]
