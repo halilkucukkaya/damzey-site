@@ -92,5 +92,27 @@
     "Orman gerçekten cevap verdi mi? Sonundaki ses kimindi, yoruma yaz! Did the forest really answer? Who was the last voice?"
    ]
   }
+ },
+ {
+  "id": "FyFNv4lT3Bs",
+  "tarih": "2026-12-29T14:12:42+00:00",
+  "kim": [
+   "bublo",
+   "zumbi"
+  ],
+  "tr": {
+   "ad": "Kahvaltı Macerası",
+   "slug": "kahvalti-macerasi",
+   "ozet": [
+    "Bublo kahvaltıyı hazırladı ama Zumbi yataktan kalkmıyor. Ta ki çikolatalı pankeki duyana kadar! Breakfast is ready, but Zumbi won't get up… until he hears \"chocolate pancakes\"!"
+   ]
+  },
+  "en": {
+   "ad": "The Breakfast Adventure",
+   "slug": "the-breakfast-adventure",
+   "ozet": [
+    "Bublo ve Zumbi'nin bütün maceraları: damzey.com"
+   ]
+  }
  }
 ]
