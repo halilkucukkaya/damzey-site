@@ -114,5 +114,27 @@
     "Bublo ve Zumbi'nin bütün maceraları: damzey.com"
    ]
   }
+ },
+ {
+  "id": "tSHiwlnDtmk",
+  "tarih": "2026-12-29T21:27:56+00:00",
+  "kim": [
+   "bublo",
+   "zumbi"
+  ],
+  "tr": {
+   "ad": "Parmağını koy, Zumbi'yi koru!",
+   "slug": "parmagini-koy-zumbiyi-koru",
+   "ozet": [
+    "Zumbi karda üşüyor! Parmağını ekrana koy ve onu fırtınadan koru. Sonunda parmağını bir sürpriz bekliyor! Zumbi is freezing! Put your finger on the screen and keep Zumbi safe."
+   ]
+  },
+  "en": {
+   "ad": "Protect Zumbi from the snow!",
+   "slug": "protect-zumbi-from-the-snow",
+   "ozet": [
+    "Bublo ve Zumbi'nin bütün maceraları: damzey.com"
+   ]
+  }
  }
 ]
