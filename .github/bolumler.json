@@ -157,5 +157,28 @@
     "Dam'ın dev kurabiyesi bir gecede yok oldu! Herkes Dozi'den şüpheleniyor ama gerçek bambaşka. Dam's giant cookie vanished overnight! Everyone suspects Dozi, but the truth is a surprise. damzey.com"
    ]
   }
+ },
+ {
+  "id": "I3l0BFJKmZU",
+  "tarih": "2026-12-30T16:00:03+00:00",
+  "kim": [
+   "bublo",
+   "zumbi",
+   "dozi"
+  ],
+  "tr": {
+   "ad": "Yılbaşı Özel: Dozi'yi Uyandır!",
+   "slug": "yilbasi-ozel-doziyi-uyandir",
+   "ozet": [
+    "Saat 23:59! Bublo ve Zumbi, Dozi'yi yeni yıla uyandırabilecek mi?"
+   ]
+  },
+  "en": {
+   "ad": "Wake Up DOZI!",
+   "slug": "wake-up-dozi",
+   "ozet": [
+    "It's 23:59! Can Bublo and Zumbi wake Dozi up for the New Year?"
+   ]
+  }
  }
 ]
